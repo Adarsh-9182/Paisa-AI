@@ -27,7 +27,7 @@ export const documentUploadSchema = z.object({
 export type DocumentUploadInput = z.infer<typeof documentUploadSchema>;
 
 export const documentConfirmSchema = z.object({
-  documentId: z.string().uuid("Invalid document ID"),
+  documentId: z.string().cuid("Invalid document ID"),
   storageKey: z.string().min(1, "Storage key is required"),
 });
 

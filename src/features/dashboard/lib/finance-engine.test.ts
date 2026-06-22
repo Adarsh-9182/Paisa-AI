@@ -159,6 +159,22 @@ describe("computeFinanceSummary — zero income", () => {
   it("savings ratio is 0", () => {
     assert.equal(result.savingsRatio, 0);
   });
+
+  it("caps goal progress at 100% even in zero-income path", () => {
+    const overachievedZeroIncome: FinanceInput = {
+      monthlyIncome: 0,
+      monthlyExpenses: 10000,
+      totalLoans: 0,
+      monthlySavings: 0,
+      emergencyFund: 0,
+      goals: [
+        { type: "savings", name: "Overachieved", targetAmount: 50000, currentAmount: 80000 },
+      ],
+    };
+    const r = computeFinanceSummary(overachievedZeroIncome);
+    assert.equal(r.goalProgress[0]!.progressPercent, 100);
+    assert.equal(r.goalProgress[0]!.remaining, 0);
+  });
 });
 
 describe("computeFinanceSummary — determinism", () => {
