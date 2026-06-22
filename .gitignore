@@ -20,10 +20,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# env
+# env — block all .env variants except the example template
 .env
-.env*.local
-.env.production
+.env.*
+!.env.example
 
 # vercel
 .vercel
