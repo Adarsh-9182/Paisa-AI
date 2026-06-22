@@ -62,7 +62,7 @@ export function computeFinanceSummary(input: FinanceInput): FinanceSummary {
       goalProgress: goals.map((g) => ({
         name: g.name,
         type: g.type,
-        progressPercent: g.targetAmount > 0 ? (g.currentAmount / g.targetAmount) * 100 : 0,
+        progressPercent: g.targetAmount > 0 ? Math.min(100, (g.currentAmount / g.targetAmount) * 100) : 0,
         remaining: Math.max(0, g.targetAmount - g.currentAmount),
       })),
       expenseRatio: 100,

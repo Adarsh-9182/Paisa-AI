@@ -287,12 +287,36 @@ describe("onboardingSchema (full)", () => {
     assert.equal(result.success, false);
   });
 
-  it("accepts multiple goals", () => {
+  it("accepts multiple goals of different types", () => {
     const result = onboardingSchema.safeParse({
       ...validOnboarding,
       goals: [
         ...validOnboarding.goals,
         { type: "investment", name: "Stocks", targetAmount: 500000, currentAmount: 10000 },
+      ],
+    });
+    assert.equal(result.success, true);
+  });
+
+  it("rejects duplicate goal types", () => {
+    const result = onboardingSchema.safeParse({
+      ...validOnboarding,
+      goals: [
+        { type: "emergency_fund", name: "Fund A", targetAmount: 100000, currentAmount: 0 },
+        { type: "emergency_fund", name: "Fund B", targetAmount: 200000, currentAmount: 0 },
+      ],
+    });
+    assert.equal(result.success, false);
+  });
+
+  it("allows different types even with many goals", () => {
+    const result = onboardingSchema.safeParse({
+      ...validOnboarding,
+      goals: [
+        { type: "emergency_fund", name: "EF", targetAmount: 100000, currentAmount: 0 },
+        { type: "debt_payoff", name: "Debt", targetAmount: 200000, currentAmount: 0 },
+        { type: "investment", name: "Invest", targetAmount: 500000, currentAmount: 0 },
+        { type: "vacation", name: "Trip", targetAmount: 50000, currentAmount: 0 },
       ],
     });
     assert.equal(result.success, true);

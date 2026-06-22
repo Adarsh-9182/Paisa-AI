@@ -39,7 +39,16 @@ export type RiskProfileInput = z.infer<typeof riskProfileSchema>;
 export const onboardingSchema = z.object({
   personal: personalInfoSchema,
   financial: financialInfoSchema,
-  goals: z.array(goalSchema).min(1, "At least one goal is required"),
+  goals: z
+    .array(goalSchema)
+    .min(1, "At least one goal is required")
+    .refine(
+      (goals) => {
+        const types = goals.map((g) => g.type);
+        return new Set(types).size === types.length;
+      },
+      { message: "Each goal type can only be used once" }
+    ),
   riskProfile: riskProfileSchema,
 });
 

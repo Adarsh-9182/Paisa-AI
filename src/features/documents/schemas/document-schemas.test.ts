@@ -103,17 +103,25 @@ describe("documentUploadSchema", () => {
 });
 
 describe("documentConfirmSchema", () => {
-  it("accepts valid confirm input", () => {
+  it("accepts valid confirm input with CUID", () => {
     const result = documentConfirmSchema.safeParse({
-      documentId: "550e8400-e29b-41d4-a716-446655440000",
+      documentId: "clxyz1234567890abcdef",
       storageKey: "documents/user-123/file.pdf",
     });
     assert.equal(result.success, true);
   });
 
-  it("rejects invalid UUID", () => {
+  it("rejects invalid CUID", () => {
     const result = documentConfirmSchema.safeParse({
-      documentId: "not-a-uuid",
+      documentId: "not-a-cuid!!!",
+      storageKey: "key",
+    });
+    assert.equal(result.success, false);
+  });
+
+  it("rejects empty document ID", () => {
+    const result = documentConfirmSchema.safeParse({
+      documentId: "",
       storageKey: "key",
     });
     assert.equal(result.success, false);
@@ -121,7 +129,7 @@ describe("documentConfirmSchema", () => {
 
   it("rejects empty storage key", () => {
     const result = documentConfirmSchema.safeParse({
-      documentId: "550e8400-e29b-41d4-a716-446655440000",
+      documentId: "clxyz1234567890abcdef",
       storageKey: "",
     });
     assert.equal(result.success, false);
